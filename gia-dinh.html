@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chúc Mừng Năm Mới 2027 · Kính Chúc Gia Đình</title>
+  <meta name="description" content="Trang web chạy chữ chúc mừng năm mới 2027 trang trọng, ấm áp dành kính chúc bố mẹ, ông bà, cô chú dì với hiệu ứng cánh hoa mai đào và pháo hoa vàng.">
+  <meta property="og:title" content="Chúc Mừng Năm Mới 2027 · Kính Chúc Gia Đình">
+  <meta property="og:description" content="Lời chúc năm mới 2027 bình an, mạnh khỏe gửi tới bố mẹ, ông bà, cô chú dì.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1c0b0d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c0b0d'/%3E%3Ccircle cx='32' cy='21' r='9' fill='%23eab95c'/%3E%3Ccircle cx='42.5' cy='28.6' r='9' fill='%23eab95c'/%3E%3Ccircle cx='38.5' cy='41' r='9' fill='%23eab95c'/%3E%3Ccircle cx='25.5' cy='41' r='9' fill='%23eab95c'/%3E%3Ccircle cx='21.5' cy='28.6' r='9' fill='%23eab95c'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%233d1416'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ground: #1c0b0d;
+      --bg-lacquer: #3d1416;
+      --bg-amber: #331c0e;
+      --surface-glass: rgba(34, 14, 16, 0.86);
+      --surface-elevated: rgba(43, 18, 20, 0.95);
+      --surface-input: rgba(22, 9, 10, 0.84);
+      --border-subtle: rgba(240, 198, 116, 0.26);
+      --border-strong: rgba(240, 198, 116, 0.58);
+      --ink-primary: #fdf6e9;
+      --ink-secondary: #eddcc4;
+      --ink-muted: #cfb697;
+      --accent-gold: #eab95c;
+      --accent-gold-bright: #f9dfa0;
+      --accent-blossom: #f2b6a8;
+      --accent-blossom-soft: rgba(242, 182, 168, 0.14);
+      --accent-gold-soft: rgba(234, 185, 92, 0.16);
+      --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 200ms var(--ease-out);
+      --transition-med: 400ms var(--ease-out);
+      --shadow-glass: 0 20px 60px rgba(8, 2, 3, 0.62);
+      --stream-duration: 38s;
+      --lantern-duration: 18s;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-ground);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 78% 60% at 50% 10%, var(--bg-lacquer) 0%, transparent 66%),
+        radial-gradient(ellipse 68% 55% at 82% 90%, var(--bg-amber) 0%, transparent 62%),
+        radial-gradient(ellipse 58% 48% at 16% 82%, rgba(74, 24, 22, 0.42) 0%, transparent 68%),
+        var(--bg-ground);
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(12, 3, 4, 0.56) 100%);
+    }
+
+    /* Subtle silk corner frame ornament for heirloom warmth */
+    .corner-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(234, 185, 92, 0.14);
+      border-radius: 18px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold-bright);
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      gap: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .mode-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(234, 185, 92, 0.1);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      color: #240d0f;
+      background: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    body.view-mode .brand-mark,
+    body.view-mode .mode-switcher,
+    body.view-mode .hint-text {
+      opacity: 0.25;
+      transition: opacity var(--transition-med);
+    }
+
+    body.view-mode .brand-mark:hover,
+    body.view-mode .mode-switcher:hover,
+    body.view-mode .icon-btn:hover {
+      opacity: 1;
+    }
+
+    body.view-mode .icon-btn .icon-btn-label {
+      display: none;
+    }
+
+    body.view-mode .icon-btn {
+      padding: 0;
+      opacity: 0.55;
+    }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .view-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 460ms var(--ease-out);
+      overflow: hidden;
+    }
+
+    .view-panel.is-active {
+      opacity: 1;
+    }
+
+    /* MODE 1: SPOTLIGHT */
+    .spotlight-shell {
+      width: min(900px, 92vw);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dedication-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(234, 185, 92, 0.42);
+      color: var(--accent-gold-bright);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .dedication-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .year-eyebrow {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: var(--accent-blossom);
+      letter-spacing: 0.05em;
+    }
+
+    .wish-viewport {
+      min-height: clamp(160px, 28vh, 260px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-text {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 4.7vw, 3.55rem);
+      line-height: 1.36;
+      letter-spacing: -0.005em;
+      color: var(--ink-primary);
+      text-shadow: 0 6px 34px rgba(10, 2, 2, 0.7);
+      max-width: 24ch;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 520ms var(--ease-out), transform 540ms var(--ease-out);
+      will-change: opacity, transform;
+      overflow-wrap: break-word;
+    }
+
+    .wish-text.is-leaving {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+    }
+
+    .wish-text.is-entering {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+
+    .wish-name-accent {
+      color: var(--accent-gold-bright);
+    }
+
+    .wish-sender-accent {
+      color: var(--accent-blossom);
+    }
+
+    .signature-line {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .signature-line strong {
+      color: var(--accent-gold-bright);
+      font-weight: 600;
+    }
+
+    /* Playback Bar */
+    .playback-bar {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      width: min(330px, 84vw);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(253, 246, 233, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-blossom), var(--accent-gold-bright));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .playback-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .ctrl-btn.is-primary {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(234, 185, 92, 0.56);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-bright);
+    }
+
+    .ctrl-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .counter-text {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    /* MODE 2: MARQUEE STREAMS */
+    .streams-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 86px 0 72px;
+      overflow: hidden;
+    }
+
+    .stream-row {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0.76;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .stream-row.is-subtle {
+      opacity: 0.48;
+    }
+
+    .stream-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      padding-right: 48px;
+      will-change: transform;
+      animation: marquee-left var(--stream-duration) linear infinite;
+    }
+
+    .stream-row.is-reverse .stream-track {
+      animation-name: marquee-right;
+      animation-duration: calc(var(--stream-duration) * 1.18);
+    }
+
+    .stream-row.is-fast .stream-track {
+      animation-duration: calc(var(--stream-duration) * 0.88);
+    }
+
+    .stream-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.7vw, 2.15rem);
+      color: var(--ink-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .stream-item.is-gold {
+      color: var(--accent-gold-bright);
+    }
+
+    .stream-sep {
+      width: 12px;
+      height: 12px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .streams-center {
+      position: relative;
+      z-index: 4;
+      align-self: center;
+      text-align: center;
+      padding: 22px 32px;
+      margin: 8px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(26, 10, 12, 0.8);
+      border: 1px solid rgba(234, 185, 92, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-glass);
+      max-width: min(620px, 90vw);
+    }
+
+    .streams-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3.6vw, 2.6rem);
+      color: var(--accent-gold-bright);
+      line-height: 1.28;
+      margin-bottom: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .streams-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    @keyframes marquee-left {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marquee-right {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+
+    body.is-paused .stream-track,
+    body.is-paused .lantern-card {
+      animation-play-state: paused !important;
+    }
+
+    /* MODE 3: WARM LANTERNS */
+    .lantern-field {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .lantern-card {
+      position: absolute;
+      bottom: -160px;
+      max-width: min(330px, 78vw);
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(84, 24, 24, 0.88) 0%, rgba(42, 14, 16, 0.92) 100%);
+      border: 1px solid rgba(234, 185, 92, 0.44);
+      box-shadow: 0 0 38px rgba(234, 185, 92, 0.18);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 1.8vw, 1.25rem);
+      line-height: 1.48;
+      text-align: center;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: lantern-rise var(--dur, 18s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .lantern-card::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-gold);
+      margin: 0 auto 10px;
+      opacity: 0.85;
+    }
+
+    .lantern-card::after {
+      content: "";
+      display: block;
+      width: 2px;
+      height: 14px;
+      background: linear-gradient(180deg, var(--accent-gold), transparent);
+      margin: 10px auto -6px;
+      opacity: 0.65;
+    }
+
+    @keyframes lantern-rise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 4vh, 0) scale(0.9);
+      }
+      12% {
+        opacity: var(--max-op, 0.96);
+      }
+      50% {
+        transform: translate3d(var(--sway, 14px), -55vh, 0) scale(0.99);
+      }
+      86% {
+        opacity: var(--max-op, 0.92);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 14px) * -0.7), -118vh, 0) scale(1.04);
+      }
+    }
+
+    .lantern-headline {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 18px 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(24, 9, 11, 0.62);
+      border: 1px solid rgba(234, 185, 92, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .lantern-headline h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3.6vw, 2.55rem);
+      color: var(--accent-gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .lantern-headline p {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .hint-text {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(12, 3, 4, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-med);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      width: min(420px, 100vw);
+      background: var(--surface-elevated);
+      border-left: 1px solid var(--border-subtle);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-glass);
+      transform: translate3d(100%, 0, 0);
+      transition: transform 360ms var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .drawer.is-open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--accent-gold-bright);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .field-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .speed-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-bright);
+      font-weight: 600;
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(234, 185, 92, 0.08);
+      border: 1px solid rgba(234, 185, 92, 0.3);
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .notice-box strong {
+      color: var(--accent-gold-bright);
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold);
+      color: #240d0f;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold-bright);
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .footer-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      color: var(--ink-primary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(234, 185, 92, 0.1);
+    }
+
+    .share-output-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .share-output-wrap.is-visible {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(46px, calc(env(safe-area-inset-bottom) + 34px));
+      left: 50%;
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-bright);
+      color: #240d0f;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms var(--ease-out), transform 260ms var(--ease-out);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    @media (max-width: 720px) {
+      .corner-frame { inset: 8px; border-radius: 14px; }
+      .brand-label { display: none; }
+      .brand-mark { padding: 10px; min-width: 44px; min-height: 44px; justify-content: center; }
+      .icon-btn-label { display: none; }
+      .icon-btn { padding: 0; }
+      .mode-btn { padding: 0 10px; font-size: 0.78rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .hint-text { font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stream-track,
+      .lantern-card { animation: none !important; }
+      .lantern-card { position: static; opacity: 0.94; margin: 8px; }
+      .lantern-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: center;
+        padding: 88px 16px 72px;
+        gap: 10px;
+        overflow-y: auto;
+      }
+      .wish-text { transition: opacity 200ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="corner-frame" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand-mark" aria-label="Xuân 2027 · Kính chúc gia đình">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3a3.6 3.6 0 0 1 3.4 2.5 3.6 3.6 0 0 1 4.1 4.5 3.6 3.6 0 0 1-1.9 4.7 3.6 3.6 0 0 1-3.1 4.1A3.6 3.6 0 0 1 12 20a3.6 3.6 0 0 1-2.5-1.2 3.6 3.6 0 0 1-3.1-4.1 3.6 3.6 0 0 1-1.9-4.7 3.6 3.6 0 0 1 4.1-4.5A3.6 3.6 0 0 1 12 3zm0 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+      </svg>
+      <span class="brand-label">Xuân 2027 · Gia Đình</span>
+    </div>
+
+    <div class="top-actions">
+      <nav class="mode-switcher" aria-label="Chế độ hiển thị lời chúc">
+        <button type="button" class="mode-btn" data-mode="spotlight" aria-pressed="true">Tâm điểm</button>
+        <button type="button" class="mode-btn" data-mode="streams" aria-pressed="false">Dòng chảy</button>
+        <button type="button" class="mode-btn" data-mode="lanterns" aria-pressed="false">Đèn lồng</button>
+      </nav>
+
+      <button type="button" class="icon-btn" id="btn-open-drawer" aria-label="Mở tùy chỉnh lời chúc" aria-controls="settings-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span class="icon-btn-label">Tùy chỉnh</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="view-panel is-active" id="panel-spotlight" aria-label="Chế độ tâm điểm">
+      <div class="spotlight-shell">
+        <div class="dedication-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+          </svg>
+          <span id="dedication-label">Kính gửi Bố Mẹ</span>
+        </div>
+
+        <p class="year-eyebrow">An khang · Thịnh vượng · 2027</p>
+
+        <div class="wish-viewport" aria-live="polite" aria-atomic="true">
+          <h1 class="wish-text" id="spotlight-wish"></h1>
+        </div>
+
+        <p class="signature-line" id="signature-line"></p>
+
+        <div class="playback-bar" aria-label="Điều khiển chạy chữ">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="playback-controls">
+            <button type="button" class="ctrl-btn" id="btn-prev" aria-label="Lời chúc trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn is-primary" id="btn-play-pause" aria-label="Tạm dừng chạy chữ" aria-pressed="false">
+              <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn" id="btn-next" aria-label="Lời chúc tiếp theo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+            <span class="counter-text" id="wish-counter">1 / 6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="panel-streams" aria-label="Chế độ dòng chảy">
+      <div class="streams-layer" id="streams-layer"></div>
+    </section>
+
+    <section class="view-panel" id="panel-lanterns" aria-label="Chế độ đèn lồng">
+      <div class="lantern-field" id="lantern-field"></div>
+      <div class="lantern-headline">
+        <h2 id="lantern-title"></h2>
+        <p id="lantern-sub"></p>
+      </div>
+    </section>
+  </main>
+
+  <p class="hint-text">Chạm vào màn hình để nở pháo hoa vàng</p>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-heading">Tùy chỉnh lời chúc gia đình</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-drawer" aria-label="Đóng bảng tùy chỉnh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="field">
+        <label>Chọn nhanh người nhận (tự đổi xưng hô &amp; lời chúc)</label>
+        <div class="preset-grid" role="group" aria-label="Chọn đối tượng gia đình">
+          <button type="button" class="chip-btn preset-btn" data-role="bome" aria-pressed="true">Bố Mẹ</button>
+          <button type="button" class="chip-btn preset-btn" data-role="ongba" aria-pressed="false">Ông Bà</button>
+          <button type="button" class="chip-btn preset-btn" data-role="chudi" aria-pressed="false">Cô Chú Dì</button>
+          <button type="button" class="chip-btn preset-btn" data-role="canha" aria-pressed="false">Cả gia đình</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="input-recipient">Tên người nhận</label>
+          <input type="text" id="input-recipient" class="field-input" maxlength="40" placeholder="Ví dụ: Ông Bà ngoại">
+        </div>
+        <div class="field">
+          <label for="input-sender">Xưng hô người gửi</label>
+          <input type="text" id="input-sender" class="field-input" maxlength="40" placeholder="Ví dụ: con / cháu">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tốc độ chạy chữ</label>
+        <div class="speed-group" role="group" aria-label="Chọn tốc độ chạy chữ">
+          <button type="button" class="chip-btn speed-btn" data-speed="slow" aria-pressed="false">Chậm</button>
+          <button type="button" class="chip-btn speed-btn" data-speed="normal" aria-pressed="true">Vừa</button>
+          <button type="button" class="chip-btn speed-btn" data-speed="fast" aria-pressed="false">Nhanh</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="input-messages">Danh sách lời chúc (mỗi dòng một câu)</label>
+        <textarea id="input-messages" class="field-textarea" spellcheck="false"></textarea>
+        <p class="field-hint">Dùng <strong>{ten}</strong> để chèn tên người nhận và <strong>{gui}</strong> để chèn xưng hô (con / cháu).</p>
+      </div>
+
+      <div class="notice-box" id="local-file-notice" style="display:none">
+        Bạn đang mở tệp trực tiếp trên máy (<code>file://</code>). Để gửi đường dẫn mở được trên mọi điện thoại, hãy tải <strong>gia-dinh.html</strong> lên cùng kho GitHub Pages với trang trước (link sẽ có dạng <code>.../gia-dinh.html</code>).
+      </div>
+
+      <div class="share-output-wrap" id="share-output-wrap">
+        <label for="share-url-input" class="field-hint">Đường dẫn chia sẻ (đã gắn sẵn tên người nhận):</label>
+        <input type="text" id="share-url-input" class="field-input" readonly>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-primary" id="btn-copy-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        Sao chép link gửi riêng
+      </button>
+
+      <div class="footer-secondary-row">
+        <button type="button" class="btn-secondary" id="btn-firework">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          Bắn pháo hoa
+        </button>
+        <button type="button" class="btn-secondary" id="btn-reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          Mặc định
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ny2027_family_v1';
+      const ROLE_PRESETS = {
+        bome: {
+          recipient: 'Bố Mẹ',
+          sender: 'con',
+          messages: [
+            'Kính chúc {ten} năm mới 2027 thật nhiều sức khỏe, bình an và luôn tươi cười mỗi ngày.',
+            'Cảm ơn {ten} đã luôn yêu thương, che chở và làm điểm tựa vững chắc nhất của {gui}.',
+            'Sang năm mới, {gui} chỉ mong {ten} ăn ngon ngủ yên, bớt lo toan vất vả.',
+            'Chúc mái ấm của chúng ta lúc nào cũng rộn ràng tiếng cười và quây quần đủ đầy.',
+            'Kính chúc {ten} vạn sự hanh thông, phúc lộc dồi dào, mỗi ngày đều nhẹ nhàng an vui.',
+            'Đi đâu xa, niềm vui lớn nhất của {gui} vẫn là được về nhà đón năm mới cùng {ten}.'
+          ]
+        },
+        ongba: {
+          recipient: 'Ông Bà',
+          sender: 'cháu',
+          messages: [
+            'Kính chúc {ten} năm mới 2027 dồi dào sức khỏe, sống lâu trăm tuổi.',
+            'Mong {ten} luôn bình an, ăn ngon ngủ kỹ và vui vầy mỗi ngày bên con cháu.',
+            'Cảm ơn {ten} vì bao năm qua luôn yêu thương và dạy dỗ {gui} nên người.',
+            'Chúc năm 2027 mang đến cho {ten} thật nhiều ngày nắng ấm, an nhiên và khỏe mạnh.',
+            'Kính chúc {ten} phúc như Đông Hải, thọ tỷ Nam Sơn, nhà cửa luôn ấm cúng sum vầy.',
+            '{gui} kính chúc {ten} năm mới an khang thịnh vượng, lúc nào cũng rạng rỡ nụ cười.'
+          ]
+        },
+        chudi: {
+          recipient: 'Cô Chú Dì',
+          sender: 'cháu',
+          messages: [
+            'Kính chúc {ten} năm mới 2027 dồi dào sức khỏe, an khang thịnh vượng.',
+            'Chúc gia đình {ten} một năm mới sum vầy, bình an và ngập tràn tiếng cười.',
+            'Sang 2027, chúc công việc của {ten} thuận buồm xuôi gió, tài lộc hanh thông.',
+            'Cảm ơn {ten} đã luôn quan tâm, động viên và yêu thương {gui} suốt thời gian qua.',
+            'Kính chúc {ten} vạn sự như ý, mọi dự định đều thành công và giữ mãi sự tươi trẻ.',
+            '{gui} chúc {ten} cùng cả nhà một năm mới đầm ấm, thuận hòa và viên mãn.'
+          ]
+        },
+        canha: {
+          recipient: 'cả gia đình mình',
+          sender: 'con',
+          messages: [
+            'Kính chúc {ten} năm mới 2027 an khang, mạnh khỏe và bình an trọn vẹn.',
+            'Mong năm mới nhà mình lúc nào cũng rộn ràng tiếng cười, gắn kết và yêu thương.',
+            'Kính chúc ông bà, bố mẹ và cô chú dì luôn dồi dào sức khỏe, vạn sự an vui.',
+            'Chúc công việc thuận lợi, học hành tấn tới, mọi kế hoạch năm 2027 đều viên mãn.',
+            'Dù bận rộn đến đâu, mong {ten} vẫn có thật nhiều bữa cơm ấm cúng bên nhau.',
+            '{gui} cảm ơn {ten} vì luôn là nơi bình yên nhất để quay về mỗi dịp năm mới.'
+          ]
+        }
+      };
+
+      // Comfortable default pace so parents/grandparents can read easily
+      const SPEED_CONFIG = {
+        slow: { spotlightMs: 7600, streamDur: '52s', lanternDur: 24 },
+        normal: { spotlightMs: 5600, streamDur: '38s', lanternDur: 18 },
+        fast: { spotlightMs: 3600, streamDur: '26s', lanternDur: 13 }
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function readStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeStorage(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {}
+      }
+
+      function encodeUTF8Base64(str) {
+        try {
+          const bytes = new TextEncoder().encode(str);
+          let binary = '';
+          bytes.forEach(b => { binary += String.fromCharCode(b); });
+          return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function decodeUTF8Base64(b64) {
+        try {
+          let norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+          while (norm.length % 4) norm += '=';
+          const binary = atob(norm);
+          const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+          return new TextDecoder().decode(bytes);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function normalizeMessages(list, fallback) {
+        const cleaned = (Array.isArray(list) ? list : [])
+          .map(s => String(s || '').trim())
+          .filter(Boolean);
+        return cleaned.length > 0 ? cleaned : fallback.slice();
+      }
+
+      function loadInitialState() {
+        const saved = readStorage() || {};
+        const params = new URLSearchParams(window.location.search);
+
+        const roleParam = params.get('role');
+        const role = ROLE_PRESETS[roleParam]
+          ? roleParam
+          : (ROLE_PRESETS[saved.role] ? saved.role : 'bome');
+        const preset = ROLE_PRESETS[role];
+
+        const toParam = params.get('to');
+        const fromParam = params.get('from');
+        const modeParam = params.get('mode');
+        const speedParam = params.get('speed');
+        const msgsParam = params.get('m');
+        const isViewMode = params.get('view') === '1';
+
+        let messages = roleParam && !msgsParam
+          ? preset.messages.slice()
+          : normalizeMessages(saved.messages, preset.messages);
+
+        if (msgsParam) {
+          const decoded = decodeUTF8Base64(msgsParam);
+          if (decoded) {
+            const parsedLines = decoded.split('\n').map(s => s.trim()).filter(Boolean);
+            if (parsedLines.length > 0) messages = parsedLines;
+          }
+        }
+
+        const recipient = (toParam !== null ? toParam.trim() : (saved.recipient || preset.recipient)).slice(0, 40) || preset.recipient;
+        const sender = (fromParam !== null ? fromParam.trim() : (saved.sender || preset.sender)).slice(0, 40) || preset.sender;
+        const mode = ['spotlight', 'streams', 'lanterns'].includes(modeParam)
+          ? modeParam
+          : (['spotlight', 'streams', 'lanterns'].includes(saved.mode) ? saved.mode : 'spotlight');
+        const speed = ['slow', 'normal', 'fast'].includes(speedParam)
+          ? speedParam
+          : (['slow', 'normal', 'fast'].includes(saved.speed) ? saved.speed : 'normal');
+
+        return { role, recipient, sender, mode, speed, messages, isViewMode };
+      }
+
+      const state = loadInitialState();
+      let currentIndex = 0;
+      let isPlaying = true;
+      let transitionToken = 0;
+      let swapTimer = null;
+      let progressStart = performance.now();
+      let elapsedBeforePause = 0;
+      let toastTimer = null;
+
+      const els = {
+        canvas: document.getElementById('fx-canvas'),
+        modeBtns: Array.from(document.querySelectorAll('.mode-btn')),
+        presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
+        speedBtns: Array.from(document.querySelectorAll('.speed-btn')),
+        panels: {
+          spotlight: document.getElementById('panel-spotlight'),
+          streams: document.getElementById('panel-streams'),
+          lanterns: document.getElementById('panel-lanterns')
+        },
+        dedicationLabel: document.getElementById('dedication-label'),
+        spotlightWish: document.getElementById('spotlight-wish'),
+        signatureLine: document.getElementById('signature-line'),
+        progressFill: document.getElementById('progress-fill'),
+        wishCounter: document.getElementById('wish-counter'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnNext: document.getElementById('btn-next'),
+        btnPlayPause: document.getElementById('btn-play-pause'),
+        iconPause: document.getElementById('icon-pause'),
+        iconPlay: document.getElementById('icon-play'),
+        streamsLayer: document.getElementById('streams-layer'),
+        lanternField: document.getElementById('lantern-field'),
+        lanternTitle: document.getElementById('lantern-title'),
+        lanternSub: document.getElementById('lantern-sub'),
+        drawer: document.getElementById('settings-drawer'),
+        backdrop: document.getElementById('drawer-backdrop'),
+        btnOpenDrawer: document.getElementById('btn-open-drawer'),
+        btnCloseDrawer: document.getElementById('btn-close-drawer'),
+        inputRecipient: document.getElementById('input-recipient'),
+        inputSender: document.getElementById('input-sender'),
+        inputMessages: document.getElementById('input-messages'),
+        btnCopyLink: document.getElementById('btn-copy-link'),
+        btnFirework: document.getElementById('btn-firework'),
+        btnReset: document.getElementById('btn-reset'),
+        localFileNotice: document.getElementById('local-file-notice'),
+        shareOutputWrap: document.getElementById('share-output-wrap'),
+        shareUrlInput: document.getElementById('share-url-input'),
+        toast: document.getElementById('toast')
+      };
+
+      if (state.isViewMode) document.body.classList.add('view-mode');
+      if (window.location.protocol === 'file:') els.localFileNotice.style.display = 'block';
+
+      function buildWishFragment(template) {
+        const frag = document.createDocumentFragment();
+        const parts = template.split(/(\{ten\}|\{gui\})/g);
+        for (const part of parts) {
+          if (part === '{ten}') {
+            const span = document.createElement('span');
+            span.className = 'wish-name-accent';
+            span.textContent = state.recipient;
+            frag.appendChild(span);
+          } else if (part === '{gui}') {
+            const span = document.createElement('span');
+            span.className = 'wish-sender-accent';
+            span.textContent = state.sender;
+            frag.appendChild(span);
+          } else if (part) {
+            frag.appendChild(document.createTextNode(part));
+          }
+        }
+        return frag;
+      }
+
+      function formatPlainWish(template) {
+        return template
+          .replace(/\{ten\}/g, state.recipient)
+          .replace(/\{gui\}/g, state.sender);
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function saveState() {
+        writeStorage({
+          role: state.role,
+          recipient: state.recipient,
+          sender: state.sender,
+          mode: state.mode,
+          speed: state.speed,
+          messages: state.messages
+        });
+      }
+
+      function applySpeedAndPresetUI() {
+        const cfg = SPEED_CONFIG[state.speed] || SPEED_CONFIG.normal;
+        document.documentElement.style.setProperty('--stream-duration', cfg.streamDur);
+        document.documentElement.style.setProperty('--lantern-duration', cfg.lanternDur + 's');
+        els.speedBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.speed === state.speed));
+        });
+        els.presetBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.role === state.role));
+        });
+      }
+
+      function updateStaticLabels() {
+        els.dedicationLabel.textContent = 'Kính gửi ' + state.recipient;
+        els.signatureLine.textContent = '';
+        els.signatureLine.appendChild(document.createTextNode('Kính chúc từ '));
+        const strong = document.createElement('strong');
+        strong.textContent = state.sender;
+        els.signatureLine.appendChild(strong);
+        document.title = 'Chúc Mừng Năm Mới 2027 · Kính Chúc ' + state.recipient;
+      }
+
+      function renderSpotlightText(immediate) {
+        const idx = ((currentIndex % state.messages.length) + state.messages.length) % state.messages.length;
+        currentIndex = idx;
+        const token = ++transitionToken;
+        clearTimeout(swapTimer);
+
+        els.wishCounter.textContent = (idx + 1) + ' / ' + state.messages.length;
+        const msg = state.messages[idx];
+
+        if (immediate) {
+          els.spotlightWish.classList.remove('is-leaving', 'is-entering');
+          els.spotlightWish.textContent = '';
+          els.spotlightWish.appendChild(buildWishFragment(msg));
+          return;
+        }
+
+        els.spotlightWish.classList.remove('is-entering');
+        els.spotlightWish.classList.add('is-leaving');
+
+        swapTimer = setTimeout(() => {
+          if (token !== transitionToken) return;
+          els.spotlightWish.textContent = '';
+          els.spotlightWish.appendChild(buildWishFragment(msg));
+          els.spotlightWish.classList.remove('is-leaving');
+          els.spotlightWish.classList.add('is-entering');
+          void els.spotlightWish.offsetWidth;
+          els.spotlightWish.classList.remove('is-entering');
+        }, 320);
+      }
+
+      function createBlossomSvg() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.classList.add('stream-sep');
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M8 1L10.2 5.8L15 8L10.2 10.2L8 15L5.8 10.2L1 8L5.8 5.8Z');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function renderStreams() {
+        const container = els.streamsLayer;
+        container.textContent = '';
+
+        const rowDefs = [
+          { cls: 'stream-row is-subtle', startOffset: 0 },
+          { cls: 'stream-row is-reverse', startOffset: 2 },
+          { center: true },
+          { cls: 'stream-row is-fast', startOffset: 1 },
+          { cls: 'stream-row is-reverse is-subtle', startOffset: 3 }
+        ];
+
+        rowDefs.forEach((def, rIdx) => {
+          if (def.center) {
+            const box = document.createElement('div');
+            box.className = 'streams-center';
+            const title = document.createElement('h2');
+            title.className = 'streams-title';
+            title.textContent = 'Kính chúc ' + state.recipient + ' năm mới 2027';
+            const sub = document.createElement('p');
+            sub.className = 'streams-sub';
+            sub.textContent = 'Dồi dào sức khỏe, vạn sự bình an và phúc lộc đầy nhà.';
+            box.appendChild(title);
+            box.appendChild(sub);
+            container.appendChild(box);
+            return;
+          }
+
+          const row = document.createElement('div');
+          row.className = def.cls;
+          const track = document.createElement('div');
+          track.className = 'stream-track';
+
+          const seq = [];
+          const count = Math.max(4, state.messages.length);
+          for (let i = 0; i < count; i++) {
+            const m = state.messages[(i + def.startOffset) % state.messages.length];
+            seq.push(formatPlainWish(m));
+          }
+
+          for (let dup = 0; dup < 2; dup++) {
+            seq.forEach((text, tIdx) => {
+              const item = document.createElement('span');
+              item.className = 'stream-item' + ((tIdx + rIdx) % 2 === 1 ? ' is-gold' : '');
+              item.appendChild(document.createTextNode(text));
+              item.appendChild(createBlossomSvg());
+              track.appendChild(item);
+            });
+          }
+
+          row.appendChild(track);
+          container.appendChild(row);
+        });
+      }
+
+      function renderLanterns() {
+        const field = els.lanternField;
+        field.textContent = '';
+        els.lanternTitle.textContent = 'Xuân 2027 an khang, kính chúc ' + state.recipient;
+        els.lanternSub.textContent = 'Từng lời chúc bình an của ' + state.sender + ' gửi tới gia đình';
+
+        const baseDur = (SPEED_CONFIG[state.speed] || SPEED_CONFIG.normal).lanternDur;
+        const laneLefts = [4, 24, 46, 65, 14, 54, 34, 67];
+        const total = Math.max(state.messages.length, 6);
+
+        for (let i = 0; i < total; i++) {
+          const msg = state.messages[i % state.messages.length];
+          const card = document.createElement('div');
+          card.className = 'lantern-card';
+          const leftPct = laneLefts[i % laneLefts.length];
+          const sway = (i % 2 === 0 ? 1 : -1) * (10 + (i % 3) * 7);
+          const dur = baseDur + (i % 4) * 2.4;
+          const delay = -(i * (baseDur / total));
+          const maxOp = (0.82 + (i % 3) * 0.07).toFixed(2);
+
+          card.style.left = Math.min(leftPct, 65) + '%';
+          card.style.setProperty('--dur', dur.toFixed(1) + 's');
+          card.style.setProperty('--delay', delay.toFixed(1) + 's');
+          card.style.setProperty('--sway', sway + 'px');
+          card.style.setProperty('--max-op', maxOp);
+
+          card.appendChild(buildWishFragment(msg));
+          field.appendChild(card);
+        }
+      }
+
+      function renderAll(immediateSpotlight) {
+        applySpeedAndPresetUI();
+        updateStaticLabels();
+        renderSpotlightText(Boolean(immediateSpotlight));
+        renderStreams();
+        renderLanterns();
+      }
+
+      function setMode(nextMode) {
+        if (!['spotlight', 'streams', 'lanterns'].includes(nextMode)) return;
+        state.mode = nextMode;
+        els.modeBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.mode === nextMode));
+        });
+        Object.entries(els.panels).forEach(([key, panel]) => {
+          panel.classList.toggle('is-active', key === nextMode);
+        });
+        saveState();
+        resetProgressTimer();
+      }
+
+      function updatePlayPauseUI() {
+        document.body.classList.toggle('is-paused', !isPlaying);
+        els.btnPlayPause.setAttribute('aria-pressed', String(!isPlaying));
+        els.btnPlayPause.setAttribute('aria-label', isPlaying ? 'Tạm dừng chạy chữ' : 'Tiếp tục chạy chữ');
+        els.iconPause.style.display = isPlaying ? 'block' : 'none';
+        els.iconPlay.style.display = isPlaying ? 'none' : 'block';
+      }
+
+      function resetProgressTimer() {
+        elapsedBeforePause = 0;
+        progressStart = performance.now();
+        els.progressFill.style.transform = 'scaleX(0)';
+      }
+
+      function tickProgress(now) {
+        if (state.mode === 'spotlight' && isPlaying) {
+          const duration = (SPEED_CONFIG[state.speed] || SPEED_CONFIG.normal).spotlightMs;
+          const elapsed = elapsedBeforePause + (now - progressStart);
+          const ratio = Math.min(elapsed / duration, 1);
+          els.progressFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+          if (elapsed >= duration) {
+            currentIndex = (currentIndex + 1) % state.messages.length;
+            renderSpotlightText(false);
+            elapsedBeforePause = 0;
+            progressStart = now;
+          }
+        }
+        requestAnimationFrame(tickProgress);
+      }
+
+      function togglePlayPause() {
+        if (isPlaying) {
+          elapsedBeforePause += performance.now() - progressStart;
+          isPlaying = false;
+        } else {
+          progressStart = performance.now();
+          isPlaying = true;
+        }
+        updatePlayPauseUI();
+      }
+
+      function stepWish(delta) {
+        currentIndex = (currentIndex + delta + state.messages.length) % state.messages.length;
+        renderSpotlightText(false);
+        resetProgressTimer();
+      }
+
+      let lastFocused = null;
+      function openDrawer() {
+        lastFocused = document.activeElement;
+        els.inputRecipient.value = state.recipient;
+        els.inputSender.value = state.sender;
+        els.inputMessages.value = state.messages.join('\n');
+        els.shareOutputWrap.classList.remove('is-visible');
+        els.drawer.classList.add('is-open');
+        els.backdrop.classList.add('is-open');
+        els.drawer.setAttribute('aria-hidden', 'false');
+        els.btnOpenDrawer.setAttribute('aria-expanded', 'true');
+        setTimeout(() => els.inputRecipient.focus(), 120);
+      }
+
+      function closeDrawer() {
+        els.drawer.classList.remove('is-open');
+        els.backdrop.classList.remove('is-open');
+        els.drawer.setAttribute('aria-hidden', 'true');
+        els.btnOpenDrawer.setAttribute('aria-expanded', 'false');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      function buildShareUrl() {
+        const base = window.location.protocol === 'file:'
+          ? 'https://ten-tai-khoan.github.io/ten-repo/gia-dinh.html'
+          : (window.location.origin + window.location.pathname);
+        const params = new URLSearchParams();
+        params.set('role', state.role);
+        params.set('to', state.recipient);
+        params.set('from', state.sender);
+        params.set('mode', state.mode);
+        if (state.speed !== 'normal') params.set('speed', state.speed);
+
+        const defaultJoined = (ROLE_PRESETS[state.role] || ROLE_PRESETS.bome).messages.join('\n');
+        const currentJoined = state.messages.join('\n');
+        if (currentJoined !== defaultJoined) {
+          const encoded = encodeUTF8Base64(currentJoined);
+          if (encoded && encoded.length < 1800) {
+            params.set('m', encoded);
+          }
+        }
+        params.set('view', '1');
+        return base + '?' + params.toString();
+      }
+
+      function copyShareLink() {
+        const url = buildShareUrl();
+        els.shareUrlInput.value = url;
+        els.shareOutputWrap.classList.add('is-visible');
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(() => {
+            showToast(window.location.protocol === 'file:'
+              ? 'Đã sao chép mẫu link (cần đăng lên web để gửi gia đình)'
+              : 'Đã sao chép link kính gửi ' + state.recipient);
+          }).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+      }
+
+      function fallbackCopy(text) {
+        els.shareUrlInput.select();
+        els.shareUrlInput.setSelectionRange(0, text.length);
+        try {
+          if (document.execCommand('copy')) {
+            showToast('Đã sao chép link vào bộ nhớ tạm');
+            return;
+          }
+        } catch (err) {}
+        showToast('Hãy nhấn Ctrl+C hoặc giữ để sao chép link bên trên');
+      }
+
+      // Events
+      els.modeBtns.forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+
+      els.presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const role = btn.dataset.role;
+          const preset = ROLE_PRESETS[role];
+          if (!preset) return;
+          state.role = role;
+          state.recipient = preset.recipient;
+          state.sender = preset.sender;
+          state.messages = preset.messages.slice();
+          currentIndex = 0;
+          els.inputRecipient.value = state.recipient;
+          els.inputSender.value = state.sender;
+          els.inputMessages.value = state.messages.join('\n');
+          renderAll(true);
+          saveState();
+          resetProgressTimer();
+          showToast('Đã chuyển sang mẫu ' + btn.textContent.trim());
+        });
+      });
+
+      els.speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speed = btn.dataset.speed;
+          applySpeedAndPresetUI();
+          renderLanterns();
+          saveState();
+          resetProgressTimer();
+        });
+      });
+
+      els.btnPrev.addEventListener('click', () => stepWish(-1));
+      els.btnNext.addEventListener('click', () => stepWish(1));
+      els.btnPlayPause.addEventListener('click', togglePlayPause);
+      els.btnOpenDrawer.addEventListener('click', openDrawer);
+      els.btnCloseDrawer.addEventListener('click', closeDrawer);
+      els.backdrop.addEventListener('click', closeDrawer);
+
+      els.inputRecipient.addEventListener('input', () => {
+        const preset = ROLE_PRESETS[state.role] || ROLE_PRESETS.bome;
+        state.recipient = els.inputRecipient.value.trim().slice(0, 40) || preset.recipient;
+        renderAll(true);
+        saveState();
+      });
+
+      els.inputSender.addEventListener('input', () => {
+        const preset = ROLE_PRESETS[state.role] || ROLE_PRESETS.bome;
+        state.sender = els.inputSender.value.trim().slice(0, 40) || preset.sender;
+        renderAll(true);
+        saveState();
+      });
+
+      let msgInputTimer = null;
+      els.inputMessages.addEventListener('input', () => {
+        clearTimeout(msgInputTimer);
+        msgInputTimer = setTimeout(() => {
+          const preset = ROLE_PRESETS[state.role] || ROLE_PRESETS.bome;
+          const lines = els.inputMessages.value.split('\n').map(s => s.trim()).filter(Boolean);
+          state.messages = lines.length > 0 ? lines : preset.messages.slice();
+          if (currentIndex >= state.messages.length) currentIndex = 0;
+          renderAll(true);
+          saveState();
+          resetProgressTimer();
+        }, 160);
+      });
+
+      els.btnCopyLink.addEventListener('click', copyShareLink);
+
+      els.btnReset.addEventListener('click', () => {
+        const preset = ROLE_PRESETS.bome;
+        state.role = 'bome';
+        state.recipient = preset.recipient;
+        state.sender = preset.sender;
+        state.speed = 'normal';
+        state.messages = preset.messages.slice();
+        currentIndex = 0;
+        els.inputRecipient.value = state.recipient;
+        els.inputSender.value = state.sender;
+        els.inputMessages.value = state.messages.join('\n');
+        els.shareOutputWrap.classList.remove('is-visible');
+        renderAll(true);
+        saveState();
+        resetProgressTimer();
+        showToast('Đã khôi phục nội dung mặc định');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.drawer.classList.contains('is-open')) {
+          closeDrawer();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || els.drawer.classList.contains('is-open')) return;
+
+        if (e.key === 'ArrowRight' && state.mode === 'spotlight') stepWish(1);
+        else if (e.key === 'ArrowLeft' && state.mode === 'spotlight') stepWish(-1);
+        else if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+
+      // CANVAS ENGINE: Falling Peach/Apricot Blossom Petals + Warm Gold Fireworks
+      const ctx = els.canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const petals = [];
+      const particles = [];
+      const FIREWORK_PALETTE = [
+        'rgba(249, 223, 160, ',
+        'rgba(234, 185, 92, ',
+        'rgba(242, 182, 168, ',
+        'rgba(253, 246, 233, ',
+        'rgba(229, 150, 96, '
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        els.canvas.width = Math.floor(width * dpr);
+        els.canvas.height = Math.floor(height * dpr);
+        els.canvas.style.width = width + 'px';
+        els.canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initPetals() {
+        petals.length = 0;
+        const count = prefersReducedMotion ? 20 : Math.min(54, Math.floor((width * height) / 22000));
+        for (let i = 0; i < count; i++) {
+          const isPeach = i % 2 === 0;
+          petals.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            rx: 2.8 + Math.random() * 2.8,
+            ry: 1.6 + Math.random() * 1.6,
+            vy: 0.24 + Math.random() * 0.42,
+            vx: -0.18 + Math.random() * 0.36,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.022,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.24 + Math.random() * 0.36,
+            color: isPeach ? 'rgba(242, 182, 168, ' : 'rgba(242, 200, 108, '
+          });
+        }
+      }
+
+      function launchBurst(x, y, sizeScale) {
+        const scale = sizeScale || 1;
+        const count = prefersReducedMotion ? 16 : Math.floor(38 + Math.random() * 22);
+        const primary = FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)];
+        const secondary = FIREWORK_PALETTE[0];
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = (1.0 + Math.random() * 2.4) * scale;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.28,
+            alpha: 0.96,
+            decay: 0.0075 + Math.random() * 0.008,
+            r: 1.2 + Math.random() * 1.8,
+            color: i % 3 === 0 ? secondary : primary,
+            gravity: 0.024
+          });
+        }
+      }
+
+      els.canvas.addEventListener('pointerdown', (e) => launchBurst(e.clientX, e.clientY, 1.02));
+      els.btnFirework.addEventListener('click', () => {
+        launchBurst(width * (0.28 + Math.random() * 0.44), height * (0.2 + Math.random() * 0.32), 1.18);
+        launchBurst(width * (0.22 + Math.random() * 0.56), height * (0.16 + Math.random() * 0.28), 0.98);
+      });
+
+      let lastAutoBurst = 0;
+      function animateCanvas(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < petals.length; i++) {
+          const pt = petals[i];
+          if (!prefersReducedMotion) {
+            pt.y += pt.vy;
+            pt.x += pt.vx + Math.sin(now * 0.0007 + pt.phase) * 0.26;
+            pt.rot += pt.vrot;
+            if (pt.y > height + 10) {
+              pt.y = -10;
+              pt.x = Math.random() * width;
+            }
+            if (pt.x < -10) pt.x = width + 10;
+            if (pt.x > width + 10) pt.x = -10;
+          }
+
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pt.rx, pt.ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = pt.color + pt.alpha.toFixed(3) + ')';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const burstInterval = prefersReducedMotion ? 6000 : 3400;
+        if (now - lastAutoBurst > burstInterval) {
+          lastAutoBurst = now;
+          launchBurst(
+            width * (0.16 + Math.random() * 0.68),
+            height * (0.16 + Math.random() * 0.36),
+            0.88 + Math.random() * 0.26
+          );
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.983;
+          p.vy = p.vy * 0.983 + p.gravity;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0.01) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + p.alpha.toFixed(3) + ')';
+          ctx.fill();
+        }
+
+        if (particles.length > 360) particles.splice(0, particles.length - 360);
+        requestAnimationFrame(animateCanvas);
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resizeCanvas();
+          initPetals();
+        }, 120);
+      });
+
+      resizeCanvas();
+      initPetals();
+      renderAll(true);
+      setMode(state.mode);
+      updatePlayPauseUI();
+      progressStart = performance.now();
+      requestAnimationFrame(tickProgress);
+      requestAnimationFrame(animateCanvas);
+
+      setTimeout(() => launchBurst(width * 0.5, height * 0.28, 1.1), 500);
+    })();
+  </script>
+</body>
+</html>
